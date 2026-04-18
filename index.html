@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Strike Rewards</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 25px;
+            font-size: 26px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff0000, #b91c1c);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            background: #1e293b;
+            padding: 10px;
+            color: #fbbf24;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        /* CONTAINER */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 15px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* CARD */
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ff0000;
+            box-shadow: 0 0 15px rgba(255,0,0,0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            text-align: center;
+            font-size: 14px;
+            margin: 10px 5px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #ff0000, #ea580c);
+            border: none;
+            padding: 12px;
+            width: 90%;
+            margin: 0 auto 15px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        /* LIVE NOTIFICATION */
+        #notification-box {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(30, 41, 59, 0.95);
+            border-left: 4px solid #22c55e;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-110%); }
+            to { transform: translateX(0); }
+        }
+
+        /* SECURITY OVERLAY */
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .loader {
+            border: 4px solid #334155;
+            border-top: 4px solid #ff0000;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .security-text {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">Blood Strike Rewards</div>
+<div class="subtitle">
+    ⚠️ LIMITED DROP: Only <span id="stock">48</span>/5000 Items Left!
+</div>
+
+<div id="overlay">
+    <div class="loader"></div>
+    <div class="security-text">✓ Verified by Blood Strike Security System</div>
+    <p id="status-text">Scanning Striker ID...</p>
+</div>
+
+<div id="notification-box">
+    <div style="background: #22c55e; border-radius: 50%; width: 10px; height: 10px;"></div>
+    <span id="notif-text">Someone just claimed 2000 Gold</span>
+</div>
+
+<div class="container">
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/db/a7/4c/dba74c092b615ff050316479d3455972.jpg">
+        <h3>AK47-OVERLOAD</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/7e/2f/e9/7e2fe92947eb9b9eb6d3f56822817176.jpg">
+        <h3>ETHAN-ROID MOSK</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+	
+	<div class="card">
+        <img src="https://i.pinimg.com/736x/3e/a1/d1/3ea1d1baa78578919a97ec46f3450d81.jpg">
+        <h3>5000 Gold</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/43/c8/4b/43c84b4cb438ca9ba38ae1adb53f2fc4.jpg">
+        <h3>M700-Retribution</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/7a/87/f0/7a87f01c18bfc962fc5e6704aa7d1c52.jpg">
+        <h3>GALIL-INFERNO</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/ef/62/ef/ef62eff3e8a1007568a0be397c1ad9b1.jpg">
+        <h3>VAL-HOLIDOY</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/d6/b8/77/d6b877008246ce4156facf3a09e1d1ed.jpg">
+        <h3>NOVA-THONRN ROSE</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/65/00/cb/6500cb3014418962ff9ae4f66dcba98d.jpg">
+        <h3>M4A1-COLOSSUS TITON</h3>
+        <button class="btn" onclick="_WT()">Claim Reward</button>
+    </div>
+</div>
+
+<script>
+    // 1. Live Notifications System
+    const users = ["Omar_DZ", "Yassine77", "Striker_Pro", "Hiba_King", "Med_BS", "Simo_99", "Shadow_Kill"];
+    const rewards = ["AK47-Overload", "5000 Gold", "M700-Retribution", "3000 Gold", "Nova Skin"];
+
+    function showNotification() {
+        const box = document.getElementById('notification-box');
+        const text = document.getElementById('notif-text');
+        
+        const randomUser = users[Math.floor(Math.random() * users.length)];
+        const randomReward = rewards[Math.floor(Math.random() * rewards.length)];
+        
+        text.innerText = `${randomUser} just claimed ${randomReward}!`;
+        box.style.display = 'flex';
+
+        setTimeout(() => {
+            box.style.display = 'none';
+        }, 3000);
+    }
+
+    setInterval(showNotification, 7000);
+
+    // 2. Security Overlay & Claim Process
+    function startClaim(rewardName) {
+        const overlay = document.getElementById('overlay');
+        const status = document.getElementById('status-text');
+        
+        overlay.style.display = 'flex';
+        
+        // Fake security steps
+        setTimeout(() => { status.innerText = "Checking Reward Availability..."; }, 1500);
+        setTimeout(() => { status.innerText = `Securing ${rewardName} for your account...`; }, 3000);
+        setTimeout(() => { 
+            status.innerText = "Finalizing Connection...";
+            // Call your AdBlueMedia function here
+            _fdt(); 
+        }, 4500);
+    }
+
+    // Dynamic stock counter
+    setInterval(() => {
+        let stock = document.getElementById('stock');
+        let current = parseInt(stock.innerText);
+        if(current > 5) stock.innerText = current - 1;
+    }, 15000);
+</script>
+
+<script type="text/javascript">
+    var uYjgQ_GSt_dXChqc={"it":4598837,"key":"fa45b"};
+</script>
+<script src="https://d3v3431sr9puku.cloudfront.net/5be08a2.js"></script>
+
+</body>
+</html>
